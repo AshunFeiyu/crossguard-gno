@@ -1,0 +1,18 @@
+# Secrets, keys, mnemonics (NEVER commit)
+*.key
+*.pem
+*.mnemonic
+*.seed
+.env
+.env.*
+gnokey-home/
+secrets/
+
+# Build & runtime artifacts
+node_modules/
+web/dist/
+web/.vite/
+*.log
+.DS_Store
+gnoland-data/
+testdir/
