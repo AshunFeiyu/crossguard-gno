@@ -5,6 +5,8 @@
 - **Live Interactive Web Console**: https://ashunfeiyu.github.io/crossguard-gno/
 - **GitHub Repository**: https://github.com/AshunFeiyu/crossguard-gno
 
+![CrossGuard Live Console](./assets/screenshot-console.png)
+
 CrossGuard is a deterministic, importable security middleware for Gno.land treasuries, DAOs, and autonomous AI agent workflows. Instead of building isolated single-purpose vaults or handing out irrevocable `banker.Banker` capabilities, any Gno realm can import `crossguard` in 5 lines of Go to enforce unforgeable crossing-boundary allowlists, native `v1.8.1` protocol Session Key limits, rolling spend/velocity caps, high-value timelocks, and guardian circuit breakers.
 
 ---
