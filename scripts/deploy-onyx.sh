@@ -15,12 +15,12 @@ fi
 KEY_NAME="$1"
 CHAIN_ID="onyx-1"
 REMOTE="https://rpc.onyx.testnets.gno.land:443"
-ADDPKG_GAS_FEE="3000000ugnot"
-ADDPKG_GAS_WANTED="30000000"
+ADDPKG_GAS_FEE="5000000ugnot"
+ADDPKG_GAS_WANTED="120000000"
 ADDPKG_MAX_DEPOSIT="50000000ugnot"
-CALL_GAS_FEE="1500000ugnot"
-CALL_GAS_WANTED="10000000"
-CALL_MAX_DEPOSIT="10000000ugnot"
+CALL_GAS_FEE="2000000ugnot"
+CALL_GAS_WANTED="40000000"
+CALL_MAX_DEPOSIT="20000000ugnot"
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
@@ -65,6 +65,10 @@ RECEIPT_LOG="$ROOT_DIR/.onyx-deploy.log"
 deploy_pkg() {
   local dir="$1"
   local pkgpath="$2"
+  if gnokey query -remote "$REMOTE" "vm/qfile" -data "$pkgpath" >/dev/null 2>&1; then
+    echo "=== Skipping $pkgpath (already deployed on $CHAIN_ID) ===" | tee -a "$RECEIPT_LOG"
+    return 0
+  fi
   echo "" | tee -a "$RECEIPT_LOG"
   echo "=== Deploying $pkgpath from $dir ===" | tee -a "$RECEIPT_LOG"
   printf '%s\n' "$GNO_PASS" | gnokey maketx addpkg \
