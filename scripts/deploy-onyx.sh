@@ -56,14 +56,17 @@ fi
 
 GNO_PASS=""
 trap 'unset GNO_PASS' EXIT
-read -r -s -p "Enter gnokey passphrase for '$KEY_NAME' (input hidden, held in memory only): " GNO_PASS
+read -r -s -p "Enter gnokey passphrase for '$KEY_NAME' (input hidden, held in memory only): " GNO_PASS < /dev/tty
 echo ""
+
+RECEIPT_LOG="$ROOT_DIR/.onyx-deploy.log"
+: > "$RECEIPT_LOG"
 
 deploy_pkg() {
   local dir="$1"
   local pkgpath="$2"
-  echo ""
-  echo "=== Deploying $pkgpath from $dir ==="
+  echo "" | tee -a "$RECEIPT_LOG"
+  echo "=== Deploying $pkgpath from $dir ===" | tee -a "$RECEIPT_LOG"
   printf '%s\n' "$GNO_PASS" | gnokey maketx addpkg \
     -pkgpath "$pkgpath" \
     -pkgdir "$ROOT_DIR/$dir" \
@@ -74,7 +77,7 @@ deploy_pkg() {
     -remote "$REMOTE" \
     -broadcast \
     -insecure-password-stdin \
-    "$KEY_NAME"
+    "$KEY_NAME" 2>&1 | tee -a "$RECEIPT_LOG"
 }
 
 # 1. Pure composable policy engine package
@@ -93,7 +96,7 @@ echo ""
 echo "=== Wiring Cross-Realm Policy & Seeding Live Demo State ==="
 
 # Allow AgentBot CodeRealm on Vault
-echo "--- [Tx 1/4] AllowRealm(crossguard_agent) ---"
+echo "--- [Tx 1/4] AllowRealm(crossguard_agent) ---" | tee -a "$RECEIPT_LOG"
 printf '%s\n' "$GNO_PASS" | gnokey maketx call \
   -pkgpath "gno.land/r/$NS/crossguard_vault" \
   -func "AllowRealm" \
@@ -105,10 +108,10 @@ printf '%s\n' "$GNO_PASS" | gnokey maketx call \
   -remote "$REMOTE" \
   -broadcast \
   -insecure-password-stdin \
-  "$KEY_NAME"
+  "$KEY_NAME" 2>&1 | tee -a "$RECEIPT_LOG"
 
 # Deposit 1.5 GNOT into Demo Vault
-echo "--- [Tx 2/4] Deposit 1,500,000 ugnot into Vault ---"
+echo "--- [Tx 2/4] Deposit 1,500,000 ugnot into Vault ---" | tee -a "$RECEIPT_LOG"
 printf '%s\n' "$GNO_PASS" | gnokey maketx call \
   -pkgpath "gno.land/r/$NS/crossguard_vault" \
   -func "Deposit" \
@@ -120,10 +123,10 @@ printf '%s\n' "$GNO_PASS" | gnokey maketx call \
   -remote "$REMOTE" \
   -broadcast \
   -insecure-password-stdin \
-  "$KEY_NAME"
+  "$KEY_NAME" 2>&1 | tee -a "$RECEIPT_LOG"
 
 # Live Demo Tx 3: Safe AgentBot cross-realm payout (0.10 GNOT -> ALLOWED)
-echo "--- [Tx 3/4] AgentBot Safe Cross-Realm Payout (ALLOWED) ---"
+echo "--- [Tx 3/4] AgentBot Safe Cross-Realm Payout (ALLOWED) ---" | tee -a "$RECEIPT_LOG"
 printf '%s\n' "$GNO_PASS" | gnokey maketx call \
   -pkgpath "gno.land/r/$NS/crossguard_agent" \
   -func "ExecutePayout" \
@@ -137,10 +140,10 @@ printf '%s\n' "$GNO_PASS" | gnokey maketx call \
   -remote "$REMOTE" \
   -broadcast \
   -insecure-password-stdin \
-  "$KEY_NAME"
+  "$KEY_NAME" 2>&1 | tee -a "$RECEIPT_LOG"
 
 # Live Demo Tx 4: Prompt-injection redirect to unlisted address (-> BLOCKED, 0 ugnot moved)
-echo "--- [Tx 4/4] AgentBot Prompt-Injection Redirect (BLOCKED on-chain) ---"
+echo "--- [Tx 4/4] AgentBot Prompt-Injection Redirect (BLOCKED on-chain) ---" | tee -a "$RECEIPT_LOG"
 printf '%s\n' "$GNO_PASS" | gnokey maketx call \
   -pkgpath "gno.land/r/$NS/crossguard_agent" \
   -func "ExecutePayout" \
@@ -154,7 +157,7 @@ printf '%s\n' "$GNO_PASS" | gnokey maketx call \
   -remote "$REMOTE" \
   -broadcast \
   -insecure-password-stdin \
-  "$KEY_NAME"
+  "$KEY_NAME" 2>&1 | tee -a "$RECEIPT_LOG"
 
 echo ""
 echo "=========================================================="
