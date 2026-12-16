@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Terminal,
   Unlock,
+  Video,
   Wallet,
 } from 'lucide-react';
 import {
@@ -44,7 +45,7 @@ import {
   type SimRequest,
 } from './lib/simulator';
 
-type TabKey = 'console' | 'lab' | 'hub' | 'integrate';
+type TabKey = 'console' | 'lab' | 'hub' | 'integrate' | 'demo';
 
 function getInitialNamespace(): string {
   if (typeof window === 'undefined') return DEFAULT_NAMESPACE;
@@ -69,14 +70,37 @@ export default function App() {
   const [liveHub, setLiveHub] = useState<HubSnapshot | null>(null);
   const [liveSyncNote, setLiveSyncNote] = useState<string>('');
 
-  const [mirror, setMirror] = useState<MirrorEngineState>(() =>
-    createInitialMirrorState(endpoints.vaultPath, endpoints.agentPath)
-  );
+  const [mirror, setMirror] = useState<MirrorEngineState>(() => {
+    const initial = createInitialMirrorState(endpoints.vaultPath, endpoints.agentPath);
+    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('demo') === 'burst') {
+      let cur = initial;
+      const safeRecip = cur.vault.allowed_recipients[1] || cur.vault.owner;
+      for (let i = 1; i <= 6; i++) {
+        cur = evaluateMirrorRequest(cur, {
+          label: `Burst tx ${i}/6`,
+          callerClass: 'CODE_REALM',
+          callerAddr: cur.vault.owner,
+          callerPkg: endpoints.agentPath,
+          recipient: safeRecip,
+          amount: 200_000,
+          memo: `agent_burst_${i}_of_6`,
+        }).nextState;
+      }
+      return cur;
+    }
+    return initial;
+  });
 
   // Adena wallet state
   const [walletAddr, setWalletAddr] = useState<string>('');
   const [actionFeedback, setActionFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(
-    null
+    () =>
+      typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('demo') === 'burst'
+        ? {
+            kind: 'err',
+            text: 'Runaway burst halted: 4 allowed, 2 blocked (final guard: ERR_WINDOW_BUDGET_EXCEEDED)',
+          }
+        : null
   );
   const [copiedCmd, setCopiedCmd] = useState<string>('');
 
@@ -384,6 +408,7 @@ func GuardedSpend(cur realm, to address, amount int64, memo string) string {
                 ['lab', 'Attack lab'],
                 ['hub', 'Ecosystem hub'],
                 ['integrate', 'Integrate'],
+                ['demo', 'Demo video'],
               ] as const
             ).map(([key, label]) => (
               <button
@@ -1093,6 +1118,76 @@ func GuardedSpend(cur realm, to address, amount int64, memo string) string {
               </div>
             </section>
           </div>
+        )}
+
+        {/* TAB 5: DEMO VIDEO */}
+        {tab === 'demo' && (
+          <section className="section-block">
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '0.75rem',
+                marginBottom: '0.75rem',
+              }}
+            >
+              <h2 className="section-heading" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <Video size={18} />
+                <span>CrossGuard Guided Walkthrough (1080p • Narrated • WebVTT Subtitles)</span>
+              </h2>
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <a className="btn-secondary" href="./demo.mp4" target="_blank" rel="noreferrer">
+                  <ExternalLink size={14} />
+                  <span>Direct MP4</span>
+                </a>
+                <a className="btn-secondary" href="./demo.vtt" target="_blank" rel="noreferrer">
+                  <ExternalLink size={14} />
+                  <span>WebVTT Captions</span>
+                </a>
+                <a
+                  className="btn-secondary"
+                  href={`${ONYX_GNOWEB_URL}/r/${activeNamespace}/crossguard_hub`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <ExternalLink size={14} />
+                  <span>Live Onyx Hub</span>
+                </a>
+              </div>
+            </div>
+            <p className="section-copy">
+              Full 2-minute technical walkthrough of CrossGuard&apos;s 4-module architecture, live
+              Onyx-1 gnoweb realm, runaway AI burst mitigation, and 15/15 passing Gno v1.9.0 tests.
+            </p>
+            <div
+              style={{
+                borderRadius: '12px',
+                overflow: 'hidden',
+                border: '1px solid var(--border)',
+                background: '#05080d',
+              }}
+            >
+              <video
+                controls
+                preload="metadata"
+                playsInline
+                style={{ width: '100%', display: 'block', aspectRatio: '16 / 9' }}
+              >
+                <source src="./demo.mp4" type="video/mp4" />
+                <track
+                  kind="subtitles"
+                  src="./demo.vtt"
+                  srcLang="en"
+                  label="English"
+                  default
+                />
+                Your browser does not support HTML5 video. Download{' '}
+                <a href="./demo.mp4">demo.mp4</a>.
+              </video>
+            </div>
+          </section>
         )}
       </main>
 

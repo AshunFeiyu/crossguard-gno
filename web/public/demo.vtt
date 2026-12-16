@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:00.595 --> 00:00:03.674
+Meet CrossGuard: a composable cross-realm
+
+2
+00:00:03.693 --> 00:00:08.028
+and session-key policy firewall built natively for Gno.land.
+
+3
+00:00:08.741 --> 00:00:12.784
+As autonomous AI agents and DAOs manage real treasuries,
+
+4
+00:00:13.129 --> 00:00:17.530
+one compromised prompt, rogue proxy realm, or leaked banker
+
+5
+00:00:17.531 --> 00:00:20.617
+can drain an entire vault in a single block.
+
+6
+00:00:22.217 --> 00:00:26.402
+CrossGuard solves this with four interlocking Gno modules.
+
+7
+00:00:27.109 --> 00:00:30.518
+At the core sits a pure, importable policy engine
+
+8
+00:00:30.519 --> 00:00:34.536
+enforcing crossing-boundary allowlists, rolling spend budgets,
+
+9
+00:00:34.704 --> 00:00:37.973
+high-value timelocks, and native Gno session-key limits,
+
+10
+00:00:38.278 --> 00:00:41.322
+without ever holding or leaking a banker capability.
+
+11
+00:00:42.971 --> 00:00:47.386
+Here is our Ecosystem Registry Hub running live on Onyx-1
+
+12
+00:00:47.387 --> 00:00:53.257
+at block 1,900,043, automatically approved by GPAS.
+
+13
+00:00:53.963 --> 00:00:58.429
+Any protected realm self-registers using unforgeable crossing identity
+
+14
+00:00:58.637 --> 00:01:03.461
+and renders its live security telemetry natively inside gnoweb.
+
+15
+00:01:05.067 --> 00:01:08.639
+Inside the CrossGuard web console, watch what happens
+
+16
+00:01:08.640 --> 00:01:12.493
+when a runaway AI agent fires six consecutive payouts
+
+17
+00:01:12.607 --> 00:01:15.121
+against a one-GNOT hourly cap.
+
+18
+00:01:15.876 --> 00:01:21.713
+CrossGuard halts the burst mid-flight with ERR_WINDOW_BUDGET_EXCEEDED,
+
+19
+00:01:22.140 --> 00:01:24.965
+blocking excess outflow with zero coin loss
+
+20
+00:01:24.966 --> 00:01:29.002
+while recording every attempt in a permanent on-chain audit trail.
+
+21
+00:01:30.663 --> 00:01:34.100
+Any Gno builder can protect a treasury in five lines of Go
+
+22
+00:01:34.101 --> 00:01:37.022
+by passing cur realm into CheckAndRecord.
+
+23
+00:01:37.753 --> 00:01:43.010
+Every invariant, from anti-forgery IsCurrent checks and ephemeral MsgRun blocks
+
+24
+00:01:43.011 --> 00:01:46.130
+to session-key revocation and guardian circuit breakers,
+
+25
+00:01:46.516 --> 00:01:49.845
+is verified by fifteen passing Gno tests.
+
+26
+00:01:51.459 --> 00:01:56.874
+All four modules are committed on Onyx-1, with full open-source code,
+
+27
+00:01:57.206 --> 00:02:01.609
+live gnoweb rendering, and an interactive Attack Lab ready to test today.
+
+28
+00:02:02.313 --> 00:02:07.667
+CrossGuard: deterministic guardrails for the Gno.land agent economy.
