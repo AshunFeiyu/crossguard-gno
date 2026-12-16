@@ -388,7 +388,7 @@ func renderIntegrate(res *mux.ResponseWriter, _ *mux.Request) {
 	sb.WriteString("[Back to Overview](:) | [v1.8.1 Security Architecture](:security)\n\n")
 	sb.WriteString("Import the pure `crossguard` package into any stateful Realm. Your Realm keeps `cur` and `banker` strictly private — zero capability leakage.\n\n")
 	sb.WriteString("```go\n")
-	sb.WriteString("import \"gno.land/p/ashunfeiyu/crossguard\"\n\n")
+	sb.WriteString("import \"gno.land/p/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard\"\n\n")
 	sb.WriteString("var guard = crossguard.NewEngine(\"MyVault\", owner, guardian, crossguard.DefaultAgentPolicy())\n\n")
 	sb.WriteString("func Spend(cur realm, to address, amount int64, memo string) {\n")
 	sb.WriteString("    dec, err := guard.CheckAndRecord(0, cur, crossguard.Request{\n")

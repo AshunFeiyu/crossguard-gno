@@ -13,7 +13,7 @@ import (
 	"gno.land/p/moul/mdtable/v0"
 	"gno.land/p/moul/txlink/v0"
 	"gno.land/p/nt/ufmt/v0"
-	vault "gno.land/r/ashunfeiyu/crossguard_vault"
+	vault "gno.land/r/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard_vault"
 )
 
 type RunRecord struct {

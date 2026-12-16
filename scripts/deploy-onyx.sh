@@ -2,12 +2,10 @@
 set -euo pipefail
 
 # Deploy CrossGuard (4 packages) to Gno.land Onyx testnet (onyx-1)
-# Security: NEVER hardcodes or stores mnemonics/passwords. Uses your local gnokey keychain interactively.
+# Security: NEVER hardcodes or writes mnemonics/passwords to disk. Prompts once silently in memory.
 #
 # Usage:
 #   ./scripts/deploy-onyx.sh <gnokey_name> [namespace]
-#
-# If [namespace] is omitted, defaults to your key's g1... address (zero username registration required!).
 
 if [ $# -lt 1 ]; then
   echo "Usage: $0 <gnokey_name> [namespace]"
@@ -17,8 +15,12 @@ fi
 KEY_NAME="$1"
 CHAIN_ID="onyx-1"
 REMOTE="https://rpc.onyx.testnets.gno.land:443"
-GAS_FEE="1000000ugnot"
-GAS_WANTED="8000000"
+ADDPKG_GAS_FEE="3000000ugnot"
+ADDPKG_GAS_WANTED="30000000"
+ADDPKG_MAX_DEPOSIT="50000000ugnot"
+CALL_GAS_FEE="1500000ugnot"
+CALL_GAS_WANTED="10000000"
+CALL_MAX_DEPOSIT="10000000ugnot"
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
@@ -39,26 +41,39 @@ echo "Deployer key : $KEY_NAME ($KEY_ADDR)"
 echo "Target chain : $CHAIN_ID ($REMOTE)"
 echo "Namespace    : $NS"
 
-# Verify funded balance before spending gas
 echo ""
-echo "Checking testnet ugnot balance..."
-gnokey query --remote "$REMOTE" "bank/balances/$KEY_ADDR" || true
-echo ""
+echo "Checking Onyx testnet ugnot balance..."
+BAL_OUT="$(gnokey query -remote "$REMOTE" "bank/balances/$KEY_ADDR" 2>&1 || true)"
+echo "$BAL_OUT"
+if ! echo "$BAL_OUT" | grep -q '[1-9][0-9]*ugnot'; then
+  echo ""
+  echo "Error: $KEY_ADDR currently has 0 ugnot on $CHAIN_ID."
+  echo "Claim free testnet GNOT at https://faucet.gno.land (Onyx Faucet) first, then re-run."
+  exit 1
+fi
 
 "$ROOT_DIR/scripts/set-namespace.sh" "$NS"
+
+GNO_PASS=""
+trap 'unset GNO_PASS' EXIT
+read -r -s -p "Enter gnokey passphrase for '$KEY_NAME' (input hidden, held in memory only): " GNO_PASS
+echo ""
 
 deploy_pkg() {
   local dir="$1"
   local pkgpath="$2"
+  echo ""
   echo "=== Deploying $pkgpath from $dir ==="
-  gnokey maketx addpkg \
+  printf '%s\n' "$GNO_PASS" | gnokey maketx addpkg \
     -pkgpath "$pkgpath" \
     -pkgdir "$ROOT_DIR/$dir" \
-    -gas-fee "$GAS_FEE" \
-    -gas-wanted "$GAS_WANTED" \
+    -gas-fee "$ADDPKG_GAS_FEE" \
+    -gas-wanted "$ADDPKG_GAS_WANTED" \
+    -max-deposit "$ADDPKG_MAX_DEPOSIT" \
     -chainid "$CHAIN_ID" \
     -remote "$REMOTE" \
     -broadcast \
+    -insecure-password-stdin \
     "$KEY_NAME"
 }
 
@@ -78,60 +93,75 @@ echo ""
 echo "=== Wiring Cross-Realm Policy & Seeding Live Demo State ==="
 
 # Allow AgentBot CodeRealm on Vault
-gnokey maketx call \
+echo "--- [Tx 1/4] AllowRealm(crossguard_agent) ---"
+printf '%s\n' "$GNO_PASS" | gnokey maketx call \
   -pkgpath "gno.land/r/$NS/crossguard_vault" \
   -func "AllowRealm" \
   -args "gno.land/r/$NS/crossguard_agent" \
-  -gas-fee "$GAS_FEE" \
-  -gas-wanted "5000000" \
+  -gas-fee "$CALL_GAS_FEE" \
+  -gas-wanted "$CALL_GAS_WANTED" \
+  -max-deposit "$CALL_MAX_DEPOSIT" \
   -chainid "$CHAIN_ID" \
   -remote "$REMOTE" \
   -broadcast \
+  -insecure-password-stdin \
   "$KEY_NAME"
 
 # Deposit 1.5 GNOT into Demo Vault
-gnokey maketx call \
+echo "--- [Tx 2/4] Deposit 1,500,000 ugnot into Vault ---"
+printf '%s\n' "$GNO_PASS" | gnokey maketx call \
   -pkgpath "gno.land/r/$NS/crossguard_vault" \
   -func "Deposit" \
   -send "1500000ugnot" \
-  -gas-fee "$GAS_FEE" \
-  -gas-wanted "5000000" \
+  -gas-fee "$CALL_GAS_FEE" \
+  -gas-wanted "$CALL_GAS_WANTED" \
+  -max-deposit "$CALL_MAX_DEPOSIT" \
   -chainid "$CHAIN_ID" \
   -remote "$REMOTE" \
   -broadcast \
+  -insecure-password-stdin \
   "$KEY_NAME"
 
-# Live Demo Tx 1: Safe AgentBot cross-realm payout (0.10 GNOT -> ALLOWED)
-gnokey maketx call \
+# Live Demo Tx 3: Safe AgentBot cross-realm payout (0.10 GNOT -> ALLOWED)
+echo "--- [Tx 3/4] AgentBot Safe Cross-Realm Payout (ALLOWED) ---"
+printf '%s\n' "$GNO_PASS" | gnokey maketx call \
   -pkgpath "gno.land/r/$NS/crossguard_agent" \
   -func "ExecutePayout" \
   -args "$KEY_ADDR" \
   -args "100000" \
   -args "live_onyx_safe_agent_payout" \
-  -gas-fee "$GAS_FEE" \
-  -gas-wanted "5000000" \
+  -gas-fee "$CALL_GAS_FEE" \
+  -gas-wanted "$CALL_GAS_WANTED" \
+  -max-deposit "$CALL_MAX_DEPOSIT" \
   -chainid "$CHAIN_ID" \
   -remote "$REMOTE" \
   -broadcast \
+  -insecure-password-stdin \
   "$KEY_NAME"
 
-# Live Demo Tx 2: Prompt-injection redirect to unlisted address (-> BLOCKED, 0 ugnot moved)
-gnokey maketx call \
+# Live Demo Tx 4: Prompt-injection redirect to unlisted address (-> BLOCKED, 0 ugnot moved)
+echo "--- [Tx 4/4] AgentBot Prompt-Injection Redirect (BLOCKED on-chain) ---"
+printf '%s\n' "$GNO_PASS" | gnokey maketx call \
   -pkgpath "gno.land/r/$NS/crossguard_agent" \
   -func "ExecutePayout" \
   -args "g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5" \
   -args "150000" \
   -args "live_onyx_prompt_injection_blocked" \
-  -gas-fee "$GAS_FEE" \
-  -gas-wanted "5000000" \
+  -gas-fee "$CALL_GAS_FEE" \
+  -gas-wanted "$CALL_GAS_WANTED" \
+  -max-deposit "$CALL_MAX_DEPOSIT" \
   -chainid "$CHAIN_ID" \
   -remote "$REMOTE" \
   -broadcast \
+  -insecure-password-stdin \
   "$KEY_NAME"
 
 echo ""
-echo "Deployment & live verification complete!"
+echo "=========================================================="
+echo "Deployment & live verification complete on $CHAIN_ID!"
 echo "  Package : https://onyx.testnets.gno.land/p/$NS/crossguard"
 echo "  Hub     : https://onyx.testnets.gno.land/r/$NS/crossguard_hub"
 echo "  Vault   : https://onyx.testnets.gno.land/r/$NS/crossguard_vault"
 echo "  AgentBot: https://onyx.testnets.gno.land/r/$NS/crossguard_agent"
+echo "  Console : https://ashunfeiyu.github.io/crossguard-gno/?ns=$NS"
+echo "=========================================================="

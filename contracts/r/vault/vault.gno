@@ -13,10 +13,10 @@ import (
 	"strconv"
 	"strings"
 
-	"gno.land/p/ashunfeiyu/crossguard"
+	"gno.land/p/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard"
 	"gno.land/p/moul/txlink/v0"
 	"gno.land/p/nt/ufmt/v0"
-	hub "gno.land/r/ashunfeiyu/crossguard_hub"
+	hub "gno.land/r/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard_hub"
 )
 
 const ugnotDenom = "ugnot"

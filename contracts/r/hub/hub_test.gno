@@ -10,7 +10,7 @@ import (
 )
 
 func TestHubRegistrationAndTelemetry(cur realm, t *testing.T) {
-	vaultPath := "gno.land/r/ashunfeiyu/crossguard_vault"
+	vaultPath := "gno.land/r/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard_vault"
 
 	// EOA cannot spoof CodeRealm registration
 	alice := testutils.TestAddress("alice")

@@ -8,7 +8,7 @@ import (
 
 	"gno.land/p/nt/testutils/v0"
 	"gno.land/p/nt/uassert/v0"
-	hub "gno.land/r/ashunfeiyu/crossguard_hub"
+	hub "gno.land/r/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard_hub"
 )
 
 func TestVaultCustodyAndFirewallLifecycle(cur realm, t *testing.T) {
@@ -16,7 +16,7 @@ func TestVaultCustodyAndFirewallLifecycle(cur realm, t *testing.T) {
 	recip := testutils.TestAddress("safe_recip")
 	attacker := testutils.TestAddress("attacker")
 	guardian := testutils.TestAddress("guardian")
-	agentPath := "gno.land/r/ashunfeiyu/crossguard_agent"
+	agentPath := "gno.land/r/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard_agent"
 
 	// Fund vault with 2,000,000 ugnot (2 GNOT)
 	testing.IssueCoins(vaultAddr, chain.Coins{{Denom: "ugnot", Amount: 2_000_000}})

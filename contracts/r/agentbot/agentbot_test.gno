@@ -8,7 +8,7 @@ import (
 
 	"gno.land/p/nt/testutils/v0"
 	"gno.land/p/nt/uassert/v0"
-	vault "gno.land/r/ashunfeiyu/crossguard_vault"
+	vault "gno.land/r/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard_vault"
 )
 
 func TestAgentBotCrossRealmRunawayBurstStopped(cur realm, t *testing.T) {
@@ -21,7 +21,7 @@ func TestAgentBotCrossRealmRunawayBurstStopped(cur realm, t *testing.T) {
 
 	// Allow agentbot realm and safe recipient on vault as vault owner
 	testing.SetRealm(testing.NewUserRealm(vault.Owner()))
-	vault.AllowRealm(cross(cur), "gno.land/r/ashunfeiyu/crossguard_agent")
+	vault.AllowRealm(cross(cur), "gno.land/r/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard_agent")
 	vault.AllowRecipient(cross(cur), recip)
 
 	// 1. Prompt-injection attempt via AgentBot -> blocked by CrossGuard recipient allowlist

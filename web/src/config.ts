@@ -3,7 +3,7 @@ export const ONYX_GNOWEB_URL = 'https://onyx.testnets.gno.land';
 export const ONYX_CHAIN_ID = 'onyx-1';
 
 // Default namespace (updated automatically once deployed to onyx-1, or overridden via ?ns=<namespace>)
-export const DEFAULT_NAMESPACE = 'ashunfeiyu';
+export const DEFAULT_NAMESPACE = 'g15qt4lka99m98p367f93876glkzzp7ggwyy35fz';
 
 export interface CrossGuardEndpoints {
   namespace: string;
