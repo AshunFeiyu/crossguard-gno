@@ -65,7 +65,9 @@ RECEIPT_LOG="$ROOT_DIR/.onyx-deploy.log"
 deploy_pkg() {
   local dir="$1"
   local pkgpath="$2"
-  if gnokey query -remote "$REMOTE" "vm/qfile" -data "$pkgpath" >/dev/null 2>&1; then
+  local qout
+  qout="$(gnokey query -remote "$REMOTE" "vm/qfile" -data "$pkgpath" 2>&1 || true)"
+  if echo "$qout" | grep -q "gnomod.toml"; then
     echo "=== Skipping $pkgpath (already deployed on $CHAIN_ID) ===" | tee -a "$RECEIPT_LOG"
     return 0
   fi
