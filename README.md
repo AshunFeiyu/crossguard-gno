@@ -21,6 +21,10 @@ Deployer Namespace: `g15qt4lka99m98p367f93876glkzzp7ggwyy35fz` (`onyx-1`, `v1.9.
 | **Protected Vault Realm** | `gno.land/r/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard_vault` | `1900046` | `gR7LCliBAE4crdNIKrBfIfKppwBVZW43NlExEu1V3K4=`<br>`0x811ecb0a5881004e1cadd3482ab05f21f2a9a70055656e3736513112ed55dcae` | Committed (`in review queue`) |
 | **Autonomous Agent Realm** | `gno.land/r/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard_agent` | `1900048` | `Zq9MXJelYo1IpcVohHI5Jl4uCQzqN2tGXI37rjHDcd0=`<br>`0x66af4c5c97a5628d48a5c568847239265e2e090cea376b465c8dfbae31c371dd` | Committed (`in review queue`) |
 
+### Native `gnoweb` On-Chain Render (`onyx-1`)
+
+![CrossGuard Live gnoweb Realm](./assets/screenshot-gnoweb.png)
+
 CrossGuard is a deterministic, importable security middleware for Gno.land treasuries, DAOs, and autonomous AI agent workflows. Instead of building isolated single-purpose vaults or handing out irrevocable `banker.Banker` capabilities, any Gno realm can import `crossguard` in 5 lines of Go to enforce unforgeable crossing-boundary allowlists, native `v1.8.1` protocol Session Key limits, rolling spend/velocity caps, high-value timelocks, and guardian circuit breakers.
 
 ---
