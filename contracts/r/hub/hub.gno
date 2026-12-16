@@ -4,7 +4,7 @@
 // crossing call (`hub.RegisterRealm(cross, ...)`). Because identity is derived
 // strictly from `cur.Previous().PkgPath()`, registrations and telemetry events
 // are cryptographically unforgeable across realms.
-package hub
+package crossguard_hub
 
 import (
 	"chain"

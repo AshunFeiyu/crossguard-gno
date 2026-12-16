@@ -1,4 +1,4 @@
-package vault
+package crossguard_vault
 
 import (
 	"chain"

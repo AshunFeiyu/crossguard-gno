@@ -1,4 +1,4 @@
-package agentbot
+package crossguard_agent
 
 import (
 	"chain"

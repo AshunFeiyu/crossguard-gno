@@ -5,7 +5,7 @@
 //   - Queries balance via single-denom `GetCoin(addr, "ugnot")` (dust-DoS safe)
 //   - Delegates policy enforcement to the composable `p/crossguard` pure package
 //   - Publishes unforgeable cross-realm telemetry to `r/crossguard_hub`
-package vault
+package crossguard_vault
 
 import (
 	"chain"

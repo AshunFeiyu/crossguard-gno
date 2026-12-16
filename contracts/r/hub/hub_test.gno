@@ -1,4 +1,4 @@
-package hub
+package crossguard_hub
 
 import (
 	"strings"

@@ -4,7 +4,7 @@
 // It exists to demonstrate CrossGuard's inter-realm firewall live on Onyx:
 //   - Bounded payouts within policy succeed deterministically
 //   - Runaway bursts, prompt-injected recipients, or over-cap drains are stopped cold on-chain
-package agentbot
+package crossguard_agent
 
 import (
 	"strconv"
