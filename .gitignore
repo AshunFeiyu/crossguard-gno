@@ -12,7 +12,9 @@ secrets/
 node_modules/
 web/dist/
 web/.vite/
+*.tsbuildinfo
 *.log
 .DS_Store
 gnoland-data/
 testdir/
+HANDOFF_*.md
