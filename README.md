@@ -1,6 +1,9 @@
 # CrossGuard
 
-**Composable Cross-Realm & Session-Key Policy Firewall for Gno.land (`v1.8.1` / Onyx-1)**
+**Composable Cross-Realm & Session-Key Policy Firewall for Gno.land (`v1.8.1` / Onyx-1 & Mainnet)**
+
+- **Live Interactive Web Console**: https://ashunfeiyu.github.io/crossguard-gno/
+- **GitHub Repository**: https://github.com/AshunFeiyu/crossguard-gno
 
 CrossGuard is a deterministic, importable security middleware for Gno.land treasuries, DAOs, and autonomous AI agent workflows. Instead of building isolated single-purpose vaults or handing out irrevocable `banker.Banker` capabilities, any Gno realm can import `crossguard` in 5 lines of Go to enforce unforgeable crossing-boundary allowlists, native `v1.8.1` protocol Session Key limits, rolling spend/velocity caps, high-value timelocks, and guardian circuit breakers.
 
@@ -118,14 +121,19 @@ Features:
 
 ---
 
-## Deploying to Gno.land Onyx Testnet (`onyx-1`)
+## Deploying to Gno.land Onyx Testnet (`onyx-1`) & Mainnet (`gnoland-1`)
 
-1. Fund a local `gnokey` address with free testnet `ugnot` from https://faucet.gno.land.
+1. Fund a local `gnokey` address with free testnet `ugnot` from https://onyx.testnets.gno.land/faucet (or https://faucet.gno.land).
 2. Run the keyless deployment script (never stores mnemonics or passwords):
 
 ```bash
-chmod +x scripts/set-namespace.sh scripts/deploy-onyx.sh
+chmod +x scripts/set-namespace.sh scripts/deploy-onyx.sh scripts/deploy-mainnet.sh
+
+# Testnet (onyx-1)
 ./scripts/deploy-onyx.sh <your_gnokey_name>
+
+# Mainnet (gnoland-1)
+./scripts/deploy-mainnet.sh <your_gnokey_name>
 ```
 
 The script deploys `p/crossguard`, `r/crossguard_hub`, `r/crossguard_vault`, and `r/crossguard_agent` in dependency order, allowlists `crossguard_agent` on `crossguard_vault`, deposits testnet `ugnot`, and executes live allowed + blocked verification calls on `onyx-1`.
