@@ -3,9 +3,23 @@
 **Composable Cross-Realm & Session-Key Policy Firewall for Gno.land (`v1.8.1` / Onyx-1 & Mainnet)**
 
 - **Live Interactive Web Console**: https://ashunfeiyu.github.io/crossguard-gno/
+- **Live On-Chain `gnoweb` Realm (`onyx-1`)**: https://onyx.testnets.gno.land/r/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard_hub
 - **GitHub Repository**: https://github.com/AshunFeiyu/crossguard-gno
 
 ![CrossGuard Live Console](./assets/screenshot-console.png)
+
+---
+
+## Live Gno.land Onyx Testnet (`onyx-1`) Deployment Receipts
+
+Deployer Namespace: `g15qt4lka99m98p367f93876glkzzp7ggwyy35fz` (`onyx-1`, `v1.9.0-rc.2`)
+
+| Module | On-Chain Path | Block Height | Tx Hash (Base64 / Hex) | GPAS / `gnoweb` Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Pure Policy Engine** | `gno.land/p/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard` | `1900041` | `G31kZDVBcZqDHASR9FsMgs8RHiEDZQ4KEL+EqaN6cXo=`<br>`0x1b7d64643541719a831c0491f45b0c82cf111e2103650e0a10bf84a9a37a717a` | Committed (`in review queue`) |
+| **Ecosystem Hub Realm** | `gno.land/r/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard_hub` | `1900043` | `mBIE038Y/jY/EVu4zpIX60UYAP3heX0eBfGr6uVhkCQ=`<br>`0x981204d37f18fe363f115bb8ce9217eb451800fde1797d1e05f1abeae5619024` | **PASSED & LIVE**: [View on `gnoweb`](https://onyx.testnets.gno.land/r/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard_hub) |
+| **Protected Vault Realm** | `gno.land/r/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard_vault` | `1900046` | `gR7LCliBAE4crdNIKrBfIfKppwBVZW43NlExEu1V3K4=`<br>`0x811ecb0a5881004e1cadd3482ab05f21f2a9a70055656e3736513112ed55dcae` | Committed (`in review queue`) |
+| **Autonomous Agent Realm** | `gno.land/r/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard_agent` | `1900048` | `Zq9MXJelYo1IpcVohHI5Jl4uCQzqN2tGXI37rjHDcd0=`<br>`0x66af4c5c97a5628d48a5c568847239265e2e090cea376b465c8dfbae31c371dd` | Committed (`in review queue`) |
 
 CrossGuard is a deterministic, importable security middleware for Gno.land treasuries, DAOs, and autonomous AI agent workflows. Instead of building isolated single-purpose vaults or handing out irrevocable `banker.Banker` capabilities, any Gno realm can import `crossguard` in 5 lines of Go to enforce unforgeable crossing-boundary allowlists, native `v1.8.1` protocol Session Key limits, rolling spend/velocity caps, high-value timelocks, and guardian circuit breakers.
 

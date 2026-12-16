@@ -13,7 +13,8 @@
 - **Track**: `Default Track`
 - **Categories / Tags**: `Appchain Infrastructure`, `Security`, `DeFi`, `AI`
 - **GitHub Repository URL**: `https://github.com/AshunFeiyu/crossguard-gno`
-- **Website / Live Demo URL**: `https://ashunfeiyu.github.io/crossguard-gno/`
+- **Website / Live Demo URL**: `https://onyx.testnets.gno.land/r/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard_hub`
+- **Interactive Web Console**: `https://ashunfeiyu.github.io/crossguard-gno/`
 - **Demo Video URL**: *(Paste unlisted YouTube / Loom URL recorded using Section 3 below)*
 
 ---
@@ -26,12 +27,12 @@
 Mainnet deployment link: https://gno.land/r/<NAMESPACE>/crossguard_hub
 Mainnet realm or package path: gno.land/r/<NAMESPACE>/crossguard_hub
 
-Testnet (Onyx-1) deployment links:
-- Composable Pure Package: https://onyx.testnets.gno.land/p/<NAMESPACE>/crossguard
-- Ecosystem Registry Hub: https://onyx.testnets.gno.land/r/<NAMESPACE>/crossguard_hub
-- Protected Treasury Vault: https://onyx.testnets.gno.land/r/<NAMESPACE>/crossguard_vault
-- Autonomous Agent Caller: https://onyx.testnets.gno.land/r/<NAMESPACE>/crossguard_agent
-- Interactive Web Console: https://ashunfeiyu.github.io/crossguard-gno/?ns=<NAMESPACE>
+Testnet (Onyx-1) verified deployments (`g15qt4lka99m98p367f93876glkzzp7ggwyy35fz`):
+- Live Ecosystem Registry Hub (`gnoweb`, GPAS passed): https://onyx.testnets.gno.land/r/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard_hub (Height `1900043`, Tx `0x981204d37f18fe363f115bb8ce9217eb451800fde1797d1e05f1abeae5619024`)
+- Composable Pure Package: `gno.land/p/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard` (Height `1900041`, Tx `0x1b7d64643541719a831c0491f45b0c82cf111e2103650e0a10bf84a9a37a717a`)
+- Protected Treasury Vault: `gno.land/r/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard_vault` (Height `1900046`, Tx `0x811ecb0a5881004e1cadd3482ab05f21f2a9a70055656e3736513112ed55dcae`)
+- Autonomous Agent Caller: `gno.land/r/g15qt4lka99m98p367f93876glkzzp7ggwyy35fz/crossguard_agent` (Height `1900048`, Tx `0x66af4c5c97a5628d48a5c568847239265e2e090cea376b465c8dfbae31c371dd`)
+- Interactive Web Console: https://ashunfeiyu.github.io/crossguard-gno/
 
 ## What Is CrossGuard?
 
